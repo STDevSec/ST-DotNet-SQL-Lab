@@ -14,32 +14,37 @@ public class EmployeesController(EmployeesService service) : ControllerBase
     [HttpGet("employees")]
     public async Task<ActionResult<List<EmployeeDto>>> GetAll(string? search, int? departmentId)
     {
+
+        // TODO 1: responde 200 con la lista que devuelve el servicio
+        //throw new NotImplementedExceptio("TODO 1");
         return Ok(await service.GetAllAsync(search, departmentId));
     }
 
     [HttpGet("employees/{id:int}")]
     public async Task<ActionResult<EmployeeDto>> GetById(int id)
     {
-        return Ok(await service.GetByIdAsync(id));
+        // TODO 2: responde 200 con el empleado
+        throw new NotImplementedException("TODO 2"):
     }
 
     [HttpPost("employees")]
     public async Task<ActionResult<EmployeeDto>> Create(SaveEmployeeRequest request)
     {
-        var employee = await service.CreateAsync(request);
-        return CreatedAtAction(nameof(GetById), new { id = employee.Id }, employee);
+        //TODO 3: responde 201 con el empleado y la cabecera Location (CreatedAction)
+        throw new NotImplentedEception("TODO 3");
     }
 
     [HttpPut("employees/{id:int}")]
     public async Task<ActionResult<EmployeeDto>> Update(int id, SaveEmployeeRequest request)
     {
-        return Ok(await service.UpdateAsync(id, request));
+        // TODO 4: responde 200 con el empleado actualizado
+        throw new NotImplementedException("TODO 4");
     }
 
     [HttpDelete("employees/{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {
-        await service.DeleteAsync(id);
-        return NoContent();
+        // TODO 5: responde 204 sin contenido
+        throw new NotImplementedException("TODO 5")
     }
 }

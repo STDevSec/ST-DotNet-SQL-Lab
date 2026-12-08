@@ -14,8 +14,9 @@ public class EmployeesController(EmployeesService service) : ControllerBase
     [HttpGet("employees")]
     public async Task<ActionResult<List<EmployeeDto>>> GetAll(string? search, int? departmentId)
     {
+
         // TODO 1: responde 200 con la lista que devuelve el servicio
-        //throw new NotImplementedException("TODO 1");
+        //throw new NotImplementedExceptio("TODO 1");
         return Ok(await service.GetAllAsync(search, departmentId));
     }
 
@@ -29,7 +30,7 @@ public class EmployeesController(EmployeesService service) : ControllerBase
     [HttpPost("employees")]
     public async Task<ActionResult<EmployeeDto>> Create(SaveEmployeeRequest request)
     {
-        // TODO 3: responde 201 con el empleado y la cabecera Location (CreatedAtAction)
+        //TODO 3: responde 201 con el empleado y la cabecera Location (CreatedAction)
         throw new NotImplementedException("TODO 3");
     }
 
