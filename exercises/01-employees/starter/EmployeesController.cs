@@ -15,7 +15,8 @@ public class EmployeesController(EmployeesService service) : ControllerBase
     public async Task<ActionResult<List<EmployeeDto>>> GetAll(string? search, int? departmentId)
     {
         // TODO 1: responde 200 con la lista que devuelve el servicio
-        throw new NotImplementedException("TODO 1");
+        //throw new NotImplementedException("TODO 1");
+        return Ok(await service.GetAllAsync(search, departmentId));
     }
 
     [HttpGet("employees/{id:int}")]
