@@ -1,0 +1,89 @@
+using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
+
+namespace Employees.Api;
+
+/// <summary>Reglas y acceso a datos de empleados.</summary>
+public class EmployeesService(EmployeesDbContext db)
+{
+    public async Task<List<DepartmentDto>> GetDepartmentsAsync()
+    {
+        // Ejemplo resuelto: SELECT Id, Name FROM Departments ORDER BY Name
+        return await db.Departments
+            .OrderBy(d => d.Name)
+            .Select(d => new DepartmentDto(d.Id, d.Name))
+            .ToListAsync();
+    }
+
+    public async Task<List<EmployeeDto>> GetAllAsync(string? search, int? departmentId)
+    {
+        var query = db.Employees.AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var text = search.Trim();
+            query = query.Where(e => (e.FirstName + " " + e.LastName).Contains(text) || e.Email.Contains(text));
+        }
+        if (departmentId is not null)
+            query = query.Where(e => e.DepartmentId == departmentId);
+
+        return await ToDto(query.OrderBy(e => e.LastName).ThenBy(e => e.FirstName)).ToListAsync();
+    }
+
+    public async Task<EmployeeDto> GetByIdAsync(int id)
+    {
+        return await ToDto(db.Employees.Where(e => e.Id == id)).SingleOrDefaultAsync()
+            ?? throw NotFound(id);
+    }
+
+    public async Task<EmployeeDto> CreateAsync(SaveEmployeeRequest request)
+    {
+        var employee = new Employee();
+        db.Employees.Add(employee);
+        await SaveAsync(employee, request);
+        return await GetByIdAsync(employee.Id);
+    }
+
+    public async Task<EmployeeDto> UpdateAsync(int id, SaveEmployeeRequest request)
+    {
+        var employee = await db.Employees.FindAsync(id) ?? throw NotFound(id);
+        await SaveAsync(employee, request);
+        return await GetByIdAsync(id);
+    }
+
+    public async Task DeleteAsync(int id)
+    {
+        var employee = await db.Employees.FindAsync(id) ?? throw NotFound(id);
+        db.Employees.Remove(employee);
+        await db.SaveChangesAsync();
+    }
+    private async Task SaveAsync(Employee employee, SaveEmployeeRequest request)
+    {
+        if (!await db.Departments.AnyAsync(d => d.Id == request.DepartmentId))
+            throw new ApiException(400, "El departamento no existe.");
+
+        employee.FirstName = request.FirstName.Trim();
+        employee.LastName = request.LastName.Trim();
+        employee.Email = request.Email.Trim();
+        employee.DepartmentId = request.DepartmentId;
+        employee.Salary = request.Salary;
+        employee.HireDate = request.HireDate!.Value;
+        employee.IsActive = request.IsActive;
+
+        try
+        {
+            await db.SaveChangesAsync();
+        }
+        catch (DbUpdateException error) when (error.InnerException is SqlException { Number: 2601 or 2627 })
+        {
+            // La restricción UNIQUE es la que decide, aunque lleguen dos peticiones a la vez
+            throw new ApiException(409, "Ya existe un empleado con ese correo.");
+        }
+    }
+
+    private static IQueryable<EmployeeDto> ToDto(IQueryable<Employee> query) =>
+        query.Select(e => new EmployeeDto(e.Id, e.FirstName, e.LastName, e.Email,
+            e.DepartmentId, e.Department!.Name, e.Salary, e.HireDate, e.IsActive));
+
+    private static ApiException NotFound(int id) => new(404, $"No existe el empleado {id}.");
+}

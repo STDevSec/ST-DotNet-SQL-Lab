@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="exercises/01-employees/starter/Employees.Starter.csproj" />
+  <Project Path="exercises/02-inventory/starter/Inventory.Starter.csproj" />
+  <Project Path="exercises/03-orders/starter/Orders.Starter.csproj" />
+  <Project Path="exercises/04-reports/starter/Reports.Starter.csproj" />
+</Solution>

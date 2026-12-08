@@ -1,0 +1,22 @@
+@host = http://localhost:5004
+
+### Estado de la API
+GET {{host}}/api/health
+
+### Lista las regiones por nombre. Ya está resuelto.
+GET {{host}}/api/regions
+
+### Totales del periodo. Sin ventas, todo en 0.
+GET {{host}}/api/reports/summary?from=2025-03-01&to=2025-05-31
+
+### Ventas por mes, en orden. Los meses sin ventas no aparecen.
+GET {{host}}/api/reports/monthly-sales?regionId=2
+
+### Productos con más ingresos.
+GET {{host}}/api/reports/top-products?top=3
+
+### Ventas por región, de mayor a menor ingreso.
+GET {{host}}/api/reports/sales-by-region
+
+### Detalle de ventas, la más reciente primero, en páginas.
+GET {{host}}/api/reports/sales?page=1&pageSize=5

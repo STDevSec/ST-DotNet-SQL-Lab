@@ -1,0 +1,37 @@
+@host = http://localhost:5003
+
+### Estado de la API
+GET {{host}}/api/health
+
+### Lista los clientes por nombre. Ya está resuelto.
+GET {{host}}/api/customers
+
+### Lista los productos por nombre, con su stock.
+GET {{host}}/api/products
+
+### Lista pedidos, el más reciente primero.
+GET {{host}}/api/orders?status=CONFIRMED
+
+### Trae un pedido con sus renglones.
+GET {{host}}/api/orders/1
+
+### Crea el pedido y descuenta el stock en una sola transacción. El precio sale de la base, no del cliente.
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "customerId": 1,
+  "items": [
+    {
+      "productId": 1,
+      "quantity": 6
+    },
+    {
+      "productId": 2,
+      "quantity": 1
+    }
+  ]
+}
+
+### Cancela el pedido y regresa el stock en una sola transacción.
+POST {{host}}/api/orders/1/cancel

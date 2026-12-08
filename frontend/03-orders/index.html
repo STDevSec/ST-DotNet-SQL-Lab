@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pedidos · STDevSec</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../shared/styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header><div><a class="brand" href="../"><span>STDevSec</span> Lab .NET y SQL</a><span id="status" class="status" role="status">Conectando…</span></div></header>
+  <main>
+    <h1>Pedidos</h1>
+    <p class="lead">Ejercicio 03 · Transacciones: se guarda todo o no se guarda nada</p>
+    <section class="card">
+      <h2>Nuevo pedido</h2>
+      <form id="form" novalidate>
+        <div class="row"><label>Cliente <select name="customerId"></select><span class="field-error"></span></label></div>
+        <div id="products"></div>
+        <div class="buttons"><strong id="total" aria-live="polite"></strong><button class="primary">Crear pedido</button></div>
+      </form>
+    </section>
+    <section class="card">
+      <div class="row"><label>Estado <select id="filter"><option value="">Todos</option><option value="CONFIRMED">Confirmados</option><option value="CANCELLED">Cancelados</option></select></label></div>
+      <div id="list" aria-live="polite"></div>
+    </section>
+  </main>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <h2 id="detail-title"></h2>
+    <div id="detail-body"></div>
+    <div class="buttons"><button type="button" data-close>Cerrar</button></div>
+  </dialog>
+</body>
+</html>

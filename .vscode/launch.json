@@ -1,0 +1,53 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "01 Starter",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-01",
+      "program": "${workspaceFolder}/exercises/01-employees/starter/bin/Debug/net10.0/Employees.Starter.dll",
+      "cwd": "${workspaceFolder}/exercises/01-employees/starter",
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5001"
+      }
+    },
+    {
+      "name": "02 Starter",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-02",
+      "program": "${workspaceFolder}/exercises/02-inventory/starter/bin/Debug/net10.0/Inventory.Starter.dll",
+      "cwd": "${workspaceFolder}/exercises/02-inventory/starter",
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5002"
+      }
+    },
+    {
+      "name": "03 Starter",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-03",
+      "program": "${workspaceFolder}/exercises/03-orders/starter/bin/Debug/net10.0/Orders.Starter.dll",
+      "cwd": "${workspaceFolder}/exercises/03-orders/starter",
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5003"
+      }
+    },
+    {
+      "name": "04 Starter",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-04",
+      "program": "${workspaceFolder}/exercises/04-reports/starter/bin/Debug/net10.0/Reports.Starter.dll",
+      "cwd": "${workspaceFolder}/exercises/04-reports/starter",
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5004"
+      }
+    }
+  ]
+}

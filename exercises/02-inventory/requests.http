@@ -1,0 +1,53 @@
+@host = http://localhost:5002
+
+### Estado de la API
+GET {{host}}/api/health
+
+### Lista las categorías por nombre. Ya está resuelto.
+GET {{host}}/api/categories
+
+### Lista productos por SKU, en páginas.
+GET {{host}}/api/products?search=pap&lowStock=true&page=1&pageSize=5
+
+### Trae un producto.
+GET {{host}}/api/products/1
+
+### Crea un producto con stock 0. Incluye la cabecera `Location`.
+POST {{host}}/api/products
+Content-Type: application/json
+
+{
+  "sku": "PAP-010",
+  "name": "Regla de 30 cm",
+  "categoryId": 1,
+  "price": 12.5,
+  "minStock": 10
+}
+
+### Cambia los datos. El stock no se toca.
+PUT {{host}}/api/products/1
+Content-Type: application/json
+
+{
+  "sku": "PAP-010",
+  "name": "Regla de 30 cm",
+  "categoryId": 1,
+  "price": 12.5,
+  "minStock": 10
+}
+
+### Elimina un producto sin movimientos.
+DELETE {{host}}/api/products/15
+
+### Historial, el más reciente primero.
+GET {{host}}/api/products/1/movements
+
+### Registra una entrada (`IN`) o salida (`OUT`) y ajusta el stock.
+POST {{host}}/api/products/1/movements
+Content-Type: application/json
+
+{
+  "type": "OUT",
+  "quantity": 5,
+  "reason": "Venta de mostrador"
+}

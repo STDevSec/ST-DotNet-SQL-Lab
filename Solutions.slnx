@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="exercises/01-employees/solution/Employees.Api.csproj" />
+  <Project Path="exercises/02-inventory/solution/Inventory.Api.csproj" />
+  <Project Path="exercises/03-orders/solution/Orders.Api.csproj" />
+  <Project Path="exercises/04-reports/solution/Reports.Api.csproj" />
+  <Project Path="tests/Lab.Tests/Lab.Tests.csproj" />
+</Solution>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventario · STDevSec</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../shared/styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header><div><a class="brand" href="../"><span>STDevSec</span> Lab .NET y SQL</a><span id="status" class="status" role="status">Conectando…</span></div></header>
+  <main>
+    <h1>Inventario</h1>
+    <p class="lead">Ejercicio 02 · Filtros, paginación y movimientos de stock</p>
+    <section class="card">
+      <div class="row">
+        <label>Buscar <input id="search" type="search" placeholder="SKU o nombre"></label>
+        <label>Categoría <select id="category"><option value="">Todas</option></select></label>
+        <label class="check"><input id="low" type="checkbox"> Solo stock bajo</label>
+        <button id="new" class="primary">Nuevo producto</button>
+      </div>
+    </section>
+    <section id="list" class="card" aria-live="polite"></section>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <h2 id="editor-title"></h2>
+    <form id="form" novalidate>
+      <div class="row">
+        <label>SKU <input name="sku" maxlength="20"><span class="field-error"></span></label>
+        <label>Categoría <select name="categoryId"></select><span class="field-error"></span></label>
+      </div>
+      <label>Nombre <input name="name" maxlength="120"><span class="field-error"></span></label>
+      <div class="row">
+        <label>Precio <input name="price" type="number" min="0.01" step="0.01"><span class="field-error"></span></label>
+        <label>Stock mínimo <input name="minStock" type="number" min="0"><span class="field-error"></span></label>
+      </div>
+      <div class="buttons"><button type="button" data-close>Cancelar</button><button class="primary">Guardar</button></div>
+    </form>
+  </dialog>
+  <dialog id="movements" aria-labelledby="movements-title">
+    <h2 id="movements-title"></h2>
+    <form id="movement-form" novalidate>
+      <div class="row">
+        <label>Tipo <select name="type"><option value="IN">Entrada</option><option value="OUT">Salida</option></select><span class="field-error"></span></label>
+        <label>Cantidad <input name="quantity" type="number" min="1"><span class="field-error"></span></label>
+      </div>
+      <label>Motivo <input name="reason" maxlength="200"><span class="field-error"></span></label>
+      <div class="buttons"><button type="button" data-close>Cerrar</button><button class="primary">Registrar</button></div>
+    </form>
+    <div id="history"></div>
+  </dialog>
+</body>
+</html>

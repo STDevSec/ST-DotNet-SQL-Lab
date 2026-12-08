@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "ms-dotnettools.csharp",
+    "ms-dotnettools.csdevkit",
+    "ms-mssql.mssql",
+    "humao.rest-client",
+    "ms-azuretools.vscode-containers"
+  ]
+}

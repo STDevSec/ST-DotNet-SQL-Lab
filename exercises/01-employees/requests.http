@@ -1,0 +1,44 @@
+@host = http://localhost:5001
+
+### Estado de la API
+GET {{host}}/api/health
+
+### Lista los departamentos por nombre. Ya está resuelto.
+GET {{host}}/api/departments
+
+### Lista empleados por apellido y nombre.
+GET {{host}}/api/employees?search=elena&departmentId=3
+
+### Trae un empleado.
+GET {{host}}/api/employees/3
+
+### Crea un empleado. Incluye la cabecera `Location`.
+POST {{host}}/api/employees
+Content-Type: application/json
+
+{
+  "firstName": "Sofía",
+  "lastName": "Luna",
+  "email": "sofia.luna@example.com",
+  "departmentId": 2,
+  "salary": 15000,
+  "hireDate": "2025-01-15",
+  "isActive": true
+}
+
+### Reemplaza los datos de un empleado.
+PUT {{host}}/api/employees/3
+Content-Type: application/json
+
+{
+  "firstName": "Sofía",
+  "lastName": "Luna",
+  "email": "sofia.luna@example.com",
+  "departmentId": 2,
+  "salary": 15000,
+  "hireDate": "2025-01-15",
+  "isActive": true
+}
+
+### Elimina un empleado.
+DELETE {{host}}/api/employees/3
