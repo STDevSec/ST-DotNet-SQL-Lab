@@ -17,10 +17,21 @@ public class EmployeesService(EmployeesDbContext db)
 
     public async Task<List<EmployeeDto>> GetAllAsync(string? search, int? departmentId)
     {
-        var query = db.Employees.AsQueryable();
     // TODO 1: lista empleados por apellido; filtra por nombre, apellido o correo y por departamento
     //throw new NotImplementedException("TODO 1");
-        return await ToDto(query.OrderBy(e => e.LastName).ThenBy(e => e.FirstName)).ToListAsync();
+    var query = db.Employees.AsQueryable();
+       if (!string.IsNullOrWhiteSpace(search))
+       {
+        var text = search.Trim();
+
+        query = query.Where(e => (e.FirstName+ " "+e.LastName).Contains(text) || e.Email.Contains(text));
+       }
+
+       if (departmentId is not null)
+       {
+            query = query.Where(e => e.DepartmentId == departmentId);
+       }
+       return await ToDto(query.OrderBy(e => e.LastName)).ToListAsync();
     }
 
     public async Task<EmployeeDto> GetByIdAsync(int id)
@@ -32,7 +43,7 @@ public class EmployeesService(EmployeesDbContext db)
     public async Task<EmployeeDto> CreateAsync(SaveEmployeeRequest request)
     {
        //TODO 3: crea el empleado; departamento inexistente = 400, correo repetido = 409
-       throw new NotImplementedException("TODO 3");
+       throw new  NotImplementedException("TODO 3");
     }
 
     public async Task<EmployeeDto> UpdateAsync(int id, SaveEmployeeRequest request)

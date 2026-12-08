@@ -17,33 +17,31 @@ public class EmployeesService(EmployeesDbContext db)
 
     public async Task<List<EmployeeDto>> GetAllAsync(string? search, int? departmentId)
     {
-    // TODO 1: lista empleados por apellido; filtra por nombre, apellido o correo y por departamento
-    //throw new NotImplementedException("TODO 1");
-    var query = db.Employees.AsQueryable();
-       if (!string.IsNullOrWhiteSpace(search))
-       {
-        var text = search.Trin();
+        var query = db.Employees.AsQueryable();
 
-        query = query.Where(e => (e.FirstName+ " "+e.LastName).Contains(text) || e.Email.contains(text));
-       }
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var text = search.Trim();
+            query = query.Where(e => (e.FirstName + " " + e.LastName).Contains(text) || e.Email.Contains(text));
+        }
+        if (departmentId is not null)
+            query = query.Where(e => e.DepartmentId == departmentId);
 
-       if (departmentid is not null)
-       {
-            query = query.Where(e => e. DepartamentId == departamentId);
-       }
-       return await ToDto(query.OrderBy(e => e.LastName)).ToListAsync();
+        return await ToDto(query.OrderBy(e => e.LastName).ThenBy(e => e.FirstName)).ToListAsync();
     }
 
     public async Task<EmployeeDto> GetByIdAsync(int id)
     {
-        //TODO 2: busca un empleado; si no existe, lanza ApiException con 404
-        throw new NotImplementedException("TODO 2");
+        return await ToDto(db.Employees.Where(e => e.Id == id)).SingleOrDefaultAsync()
+            ?? throw NotFound(id);
     }
 
     public async Task<EmployeeDto> CreateAsync(SaveEmployeeRequest request)
     {
-       //TODO 3: crea el empleado; departamento inexistente = 400, correo repetido = 409
-       throw new  NotImplementedException("TODO 3");
+        var employee = new Employee();
+        db.Employees.Add(employee);
+        await SaveAsync(employee, request);
+        return await GetByIdAsync(employee.Id);
     }
 
     public async Task<EmployeeDto> UpdateAsync(int id, SaveEmployeeRequest request)
